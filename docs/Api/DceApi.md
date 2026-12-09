@@ -25,6 +25,8 @@ baixarPdfDce($id): \SplFileObject
 
 Baixar PDF do DACE
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php

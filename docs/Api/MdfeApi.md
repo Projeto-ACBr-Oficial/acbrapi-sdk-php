@@ -41,6 +41,8 @@ baixarPdfCancelamentoMdfe($id): \SplFileObject
 
 Baixar PDF do cancelamento
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php
@@ -98,6 +100,8 @@ baixarPdfEncerramentoMdfe($id): \SplFileObject
 ```
 
 Baixar PDF do encerramento
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 
@@ -157,6 +161,8 @@ baixarPdfEventoMdfe($id): \SplFileObject
 
 Baixar PDF do evento
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php
@@ -214,6 +220,8 @@ baixarPdfMdfe($id, $logotipo): \SplFileObject
 ```
 
 Baixar PDF do DAMDFE
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 

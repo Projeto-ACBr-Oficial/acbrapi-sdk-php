@@ -58,8 +58,8 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPITypes = [
         'tp_desconto' => 'int',
-        'v_desconto' => 'float',
-        'x_tp_desconto' => 'string'
+        'x_tp_desconto' => 'string',
+        'v_desconto' => 'float'
     ];
 
     /**
@@ -71,8 +71,8 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPIFormats = [
         'tp_desconto' => null,
-        'v_desconto' => null,
-        'x_tp_desconto' => null
+        'x_tp_desconto' => null,
+        'v_desconto' => null
     ];
 
     /**
@@ -82,8 +82,8 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static array $openAPINullables = [
         'tp_desconto' => true,
-		'v_desconto' => true,
-		'x_tp_desconto' => true
+		'x_tp_desconto' => true,
+		'v_desconto' => true
     ];
 
     /**
@@ -173,8 +173,8 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $attributeMap = [
         'tp_desconto' => 'tpDesconto',
-        'v_desconto' => 'vDesconto',
-        'x_tp_desconto' => 'xTpDesconto'
+        'x_tp_desconto' => 'xTpDesconto',
+        'v_desconto' => 'vDesconto'
     ];
 
     /**
@@ -184,8 +184,8 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $setters = [
         'tp_desconto' => 'setTpDesconto',
-        'v_desconto' => 'setVDesconto',
-        'x_tp_desconto' => 'setXTpDesconto'
+        'x_tp_desconto' => 'setXTpDesconto',
+        'v_desconto' => 'setVDesconto'
     ];
 
     /**
@@ -195,8 +195,8 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $getters = [
         'tp_desconto' => 'getTpDesconto',
-        'v_desconto' => 'getVDesconto',
-        'x_tp_desconto' => 'getXTpDesconto'
+        'x_tp_desconto' => 'getXTpDesconto',
+        'v_desconto' => 'getVDesconto'
     ];
 
     /**
@@ -257,8 +257,8 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
     public function __construct(array $data = null)
     {
         $this->setIfExists('tp_desconto', $data ?? [], null);
-        $this->setIfExists('v_desconto', $data ?? [], null);
         $this->setIfExists('x_tp_desconto', $data ?? [], null);
+        $this->setIfExists('v_desconto', $data ?? [], null);
     }
 
     /**
@@ -291,13 +291,6 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['tp_desconto'] === null) {
             $invalidProperties[] = "'tp_desconto' can't be null";
         }
-        if ($this->container['v_desconto'] === null) {
-            $invalidProperties[] = "'v_desconto' can't be null";
-        }
-        if (($this->container['v_desconto'] < 0)) {
-            $invalidProperties[] = "invalid value for 'v_desconto', must be bigger than or equal to 0.";
-        }
-
         if ($this->container['x_tp_desconto'] === null) {
             $invalidProperties[] = "'x_tp_desconto' can't be null";
         }
@@ -307,6 +300,13 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
 
         if ((mb_strlen($this->container['x_tp_desconto']) < 1)) {
             $invalidProperties[] = "invalid value for 'x_tp_desconto', the character length must be bigger than or equal to 1.";
+        }
+
+        if ($this->container['v_desconto'] === null) {
+            $invalidProperties[] = "'v_desconto' can't be null";
+        }
+        if (($this->container['v_desconto'] < 0)) {
+            $invalidProperties[] = "invalid value for 'v_desconto', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -359,45 +359,6 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-     * Gets v_desconto
-     *
-     * @return float
-     */
-    public function getVDesconto()
-    {
-        return $this->container['v_desconto'];
-    }
-
-    /**
-     * Sets v_desconto
-     *
-     * @param float $v_desconto Valor do desconto em R$.  Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado.
-     *
-     * @return self
-     */
-    public function setVDesconto($v_desconto)
-    {
-        if (is_null($v_desconto)) {
-            array_push($this->openAPINullablesSetToNull, 'v_desconto');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('v_desconto', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-
-        if (!is_null($v_desconto) && ($v_desconto < 0)) {
-            throw new \InvalidArgumentException('invalid value for $v_desconto when calling RTCDescontoCondominio., must be bigger than or equal to 0.');
-        }
-
-        $this->container['v_desconto'] = $v_desconto;
-
-        return $this;
-    }
-
-    /**
      * Gets x_tp_desconto
      *
      * @return string
@@ -434,6 +395,45 @@ class RTCDescontoCondominio implements ModelInterface, ArrayAccess, \JsonSeriali
         }
 
         $this->container['x_tp_desconto'] = $x_tp_desconto;
+
+        return $this;
+    }
+
+    /**
+     * Gets v_desconto
+     *
+     * @return float
+     */
+    public function getVDesconto()
+    {
+        return $this->container['v_desconto'];
+    }
+
+    /**
+     * Sets v_desconto
+     *
+     * @param float $v_desconto Valor do desconto em R$.  Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado.
+     *
+     * @return self
+     */
+    public function setVDesconto($v_desconto)
+    {
+        if (is_null($v_desconto)) {
+            array_push($this->openAPINullablesSetToNull, 'v_desconto');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('v_desconto', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($v_desconto) && ($v_desconto < 0)) {
+            throw new \InvalidArgumentException('invalid value for $v_desconto when calling RTCDescontoCondominio., must be bigger than or equal to 0.');
+        }
+
+        $this->container['v_desconto'] = $v_desconto;
 
         return $this;
     }

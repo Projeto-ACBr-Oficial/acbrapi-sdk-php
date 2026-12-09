@@ -305,9 +305,6 @@ class InfoValores implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['v_serv_prest'] === null) {
             $invalidProperties[] = "'v_serv_prest' can't be null";
         }
-        if ($this->container['trib'] === null) {
-            $invalidProperties[] = "'trib' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -434,7 +431,7 @@ class InfoValores implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets trib
      *
-     * @return \ACBrAPI\Model\InfoTributacao
+     * @return \ACBrAPI\Model\InfoTributacao|null
      */
     public function getTrib()
     {
@@ -444,7 +441,7 @@ class InfoValores implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets trib
      *
-     * @param \ACBrAPI\Model\InfoTributacao $trib trib
+     * @param \ACBrAPI\Model\InfoTributacao|null $trib trib
      *
      * @return self
      */

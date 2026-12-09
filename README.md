@@ -1197,6 +1197,6 @@ Classe | Método | Endpoint | Descrição
 
 ## Sobre este package
 
-- Versão da API: `3.1.20`
-    - Versão do package: `3.1.20`
+- Versão da API: `3.1.21`
+    - Versão do package: `3.1.21`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

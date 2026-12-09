@@ -25,7 +25,7 @@ baixarPdfDocumentoDistribuicaoNfe($id): \SplFileObject
 
 Baixar PDF do documento
 
-Utilize esse endpoint para obter o PDF do documento.    Schemas suportados:  * procNFe_v4.00.xsd
+Utilize esse endpoint para obter o PDF do documento.    Schemas suportados:  * procNFe_v4.00.xsd    **Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 

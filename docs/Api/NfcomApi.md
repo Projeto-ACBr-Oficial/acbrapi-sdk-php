@@ -29,6 +29,8 @@ baixarPdfNfcom($id, $logotipo): \SplFileObject
 
 Baixar PDF do DANFE-COM
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php

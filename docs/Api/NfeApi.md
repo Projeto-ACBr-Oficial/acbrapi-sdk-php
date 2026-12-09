@@ -47,6 +47,8 @@ baixarPdfCancelamentoNfe($id): \SplFileObject
 
 Baixar PDF do cancelamento
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php
@@ -104,6 +106,8 @@ baixarPdfCartaCorrecaoNfe($id): \SplFileObject
 ```
 
 Baixar PDF da carta de correção
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 
@@ -163,6 +167,8 @@ baixarPdfEventoNfe($id): \SplFileObject
 
 Baixar PDF do evento
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php
@@ -221,6 +227,8 @@ baixarPdfInutilizacaoNfe($id): \SplFileObject
 
 Baixar PDF da inutilização
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php
@@ -278,6 +286,8 @@ baixarPdfNfe($id, $logotipo, $nome_fantasia, $formato, $mensagem_rodape, $canhot
 ```
 
 Baixar PDF do DANFE
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 

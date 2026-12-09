@@ -32,6 +32,8 @@ baixarPdfNfse($id, $logotipo, $mensagem_rodape): \SplFileObject
 
 Baixar PDF do DANFSE
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php

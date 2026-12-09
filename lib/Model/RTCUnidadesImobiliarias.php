@@ -307,8 +307,8 @@ class RTCUnidadesImobiliarias implements ModelInterface, ArrayAccess, \JsonSeria
             $invalidProperties[] = "invalid value for 'c_cib', the character length must be smaller than or equal to 8.";
         }
 
-        if (!is_null($this->container['g_ajuste_bc_loc_imoveis']) && (count($this->container['g_ajuste_bc_loc_imoveis']) > 1000)) {
-            $invalidProperties[] = "invalid value for 'g_ajuste_bc_loc_imoveis', number of items must be less than or equal to 1000.";
+        if (!is_null($this->container['g_ajuste_bc_loc_imoveis']) && (count($this->container['g_ajuste_bc_loc_imoveis']) > 10)) {
+            $invalidProperties[] = "invalid value for 'g_ajuste_bc_loc_imoveis', number of items must be less than or equal to 10.";
         }
 
         return $invalidProperties;
@@ -455,8 +455,8 @@ class RTCUnidadesImobiliarias implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable g_ajuste_bc_loc_imoveis cannot be null');
         }
 
-        if ((count($g_ajuste_bc_loc_imoveis) > 1000)) {
-            throw new \InvalidArgumentException('invalid value for $g_ajuste_bc_loc_imoveis when calling RTCUnidadesImobiliarias., number of items must be less than or equal to 1000.');
+        if ((count($g_ajuste_bc_loc_imoveis) > 10)) {
+            throw new \InvalidArgumentException('invalid value for $g_ajuste_bc_loc_imoveis when calling RTCUnidadesImobiliarias., number of items must be less than or equal to 10.');
         }
         $this->container['g_ajuste_bc_loc_imoveis'] = $g_ajuste_bc_loc_imoveis;
 

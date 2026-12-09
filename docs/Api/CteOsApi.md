@@ -35,6 +35,8 @@ baixarPdfCancelamentoCteOs($id): \SplFileObject
 
 Baixar PDF do cancelamento
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php
@@ -93,6 +95,8 @@ baixarPdfCartaCorrecaoCteOs($id): \SplFileObject
 
 Baixar PDF da carta de correção
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 
 ```php
@@ -150,6 +154,8 @@ baixarPdfCteOs($id, $logotipo): \SplFileObject
 ```
 
 Baixar PDF do DACTE
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 
@@ -210,6 +216,8 @@ baixarPdfEventoCteOs($id): \SplFileObject
 ```
 
 Baixar PDF do evento
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 
