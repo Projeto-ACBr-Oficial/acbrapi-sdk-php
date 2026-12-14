@@ -1252,7 +1252,7 @@ class NfeSefazIde implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets tp_nf_debito
      *
-     * @param string|null $tp_nf_debito Tipo de Nota de Débito.
+     * @param string|null $tp_nf_debito Tipo de Nota de Débito:  * 01 - Transferência de créditos para Cooperativas  * 02 - Anulação de Crédito por Saídas Imunes/Isentas  * 03 - Débitos de notas fiscais não processadas na apuração  * 04 - Multa e juros  * 05 - Transferência de crédito na sucessão  * 06 - Pagamento antecipado  * 07 - Perda em estoque (perecimento, perda, furto, roubo)  * 08 - Desenquadramento do SN  * 09 - Retorno por recusa parcial na entrega (emitida pelo destinatário)    Informar somente quando `finNFe` = 6 (Nota de débito).
      *
      * @return self
      */
@@ -1286,7 +1286,7 @@ class NfeSefazIde implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets tp_nf_credito
      *
-     * @param string|null $tp_nf_credito Tipo de Nota de Crédito.
+     * @param string|null $tp_nf_credito Tipo de Nota de Crédito:  * 01 - Multa e juros  * 02 - Apropriação de crédito presumido de IBS sobre o saldo devedor na ZFM (art. 450, § 1º, LC 214/25)  * 03 - Retorno por recusa na entrega ou por não localização do destinatário na tentativa de entrega  * 04 - Redução de valores ou quantidades  * 05 - Transferência de crédito na sucessão  * 06 - Retorno por recusa parcial na entrega    Informar somente quando `finNFe` = 5 (Nota de crédito).
      *
      * @return self
      */

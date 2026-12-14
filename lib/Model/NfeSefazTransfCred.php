@@ -57,6 +57,7 @@ class NfeSefazTransfCred implements ModelInterface, ArrayAccess, \JsonSerializab
       * @var string[]
       */
     protected static $openAPITypes = [
+        'compet_apur' => 'string',
         'v_ibs' => 'float',
         'v_cbs' => 'float'
     ];
@@ -69,6 +70,7 @@ class NfeSefazTransfCred implements ModelInterface, ArrayAccess, \JsonSerializab
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'compet_apur' => null,
         'v_ibs' => null,
         'v_cbs' => null
     ];
@@ -79,7 +81,8 @@ class NfeSefazTransfCred implements ModelInterface, ArrayAccess, \JsonSerializab
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'v_ibs' => true,
+        'compet_apur' => true,
+		'v_ibs' => true,
 		'v_cbs' => true
     ];
 
@@ -169,6 +172,7 @@ class NfeSefazTransfCred implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $attributeMap = [
+        'compet_apur' => 'competApur',
         'v_ibs' => 'vIBS',
         'v_cbs' => 'vCBS'
     ];
@@ -179,6 +183,7 @@ class NfeSefazTransfCred implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $setters = [
+        'compet_apur' => 'setCompetApur',
         'v_ibs' => 'setVIbs',
         'v_cbs' => 'setVCbs'
     ];
@@ -189,6 +194,7 @@ class NfeSefazTransfCred implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $getters = [
+        'compet_apur' => 'getCompetApur',
         'v_ibs' => 'getVIbs',
         'v_cbs' => 'getVCbs'
     ];
@@ -250,6 +256,7 @@ class NfeSefazTransfCred implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     public function __construct(array $data = null)
     {
+        $this->setIfExists('compet_apur', $data ?? [], null);
         $this->setIfExists('v_ibs', $data ?? [], null);
         $this->setIfExists('v_cbs', $data ?? [], null);
     }
@@ -281,6 +288,9 @@ class NfeSefazTransfCred implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $invalidProperties = [];
 
+        if ($this->container['compet_apur'] === null) {
+            $invalidProperties[] = "'compet_apur' can't be null";
+        }
         if ($this->container['v_ibs'] === null) {
             $invalidProperties[] = "'v_ibs' can't be null";
         }
@@ -309,6 +319,40 @@ class NfeSefazTransfCred implements ModelInterface, ArrayAccess, \JsonSerializab
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets compet_apur
+     *
+     * @return string
+     */
+    public function getCompetApur()
+    {
+        return $this->container['compet_apur'];
+    }
+
+    /**
+     * Sets compet_apur
+     *
+     * @param string $compet_apur Ano e mês referência do período de apuração (AAAA-MM).    Obrigatório a partir do PL_010i (NT 2025.002 v1.60). Informar período atual ou retroativo.
+     *
+     * @return self
+     */
+    public function setCompetApur($compet_apur)
+    {
+        if (is_null($compet_apur)) {
+            array_push($this->openAPINullablesSetToNull, 'compet_apur');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('compet_apur', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['compet_apur'] = $compet_apur;
+
+        return $this;
+    }
 
     /**
      * Gets v_ibs

@@ -409,7 +409,7 @@ class NfeSefazCredPres implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets v_cred_pres_cond_sus
      *
-     * @param float|null $v_cred_pres_cond_sus Valor do Crédito Presumido Condição Suspensiva, preencher apenas para cCredPres que possui indicação de Condição Suspensiva.
+     * @param float|null $v_cred_pres_cond_sus Valor do Crédito Presumido Condição Suspensiva.  Preencher somente quando cCredPres=04 e tpNF=0-Entrada.
      *
      * @return self
      */

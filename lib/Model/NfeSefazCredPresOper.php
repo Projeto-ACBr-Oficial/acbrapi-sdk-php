@@ -59,6 +59,7 @@ class NfeSefazCredPresOper implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPITypes = [
         'v_bc_cred_pres' => 'float',
         'c_cred_pres' => 'string',
+        'x_dec_pag' => 'string',
         'g_ibs_cred_pres' => '\ACBrAPI\Model\NfeSefazCredPres',
         'g_cbs_cred_pres' => '\ACBrAPI\Model\NfeSefazCredPres'
     ];
@@ -73,6 +74,7 @@ class NfeSefazCredPresOper implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPIFormats = [
         'v_bc_cred_pres' => null,
         'c_cred_pres' => null,
+        'x_dec_pag' => null,
         'g_ibs_cred_pres' => null,
         'g_cbs_cred_pres' => null
     ];
@@ -85,6 +87,7 @@ class NfeSefazCredPresOper implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static array $openAPINullables = [
         'v_bc_cred_pres' => true,
 		'c_cred_pres' => true,
+		'x_dec_pag' => true,
 		'g_ibs_cred_pres' => false,
 		'g_cbs_cred_pres' => false
     ];
@@ -177,6 +180,7 @@ class NfeSefazCredPresOper implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $attributeMap = [
         'v_bc_cred_pres' => 'vBCCredPres',
         'c_cred_pres' => 'cCredPres',
+        'x_dec_pag' => 'xDecPag',
         'g_ibs_cred_pres' => 'gIBSCredPres',
         'g_cbs_cred_pres' => 'gCBSCredPres'
     ];
@@ -189,6 +193,7 @@ class NfeSefazCredPresOper implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $setters = [
         'v_bc_cred_pres' => 'setVBcCredPres',
         'c_cred_pres' => 'setCCredPres',
+        'x_dec_pag' => 'setXDecPag',
         'g_ibs_cred_pres' => 'setGIbsCredPres',
         'g_cbs_cred_pres' => 'setGCbsCredPres'
     ];
@@ -201,6 +206,7 @@ class NfeSefazCredPresOper implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $getters = [
         'v_bc_cred_pres' => 'getVBcCredPres',
         'c_cred_pres' => 'getCCredPres',
+        'x_dec_pag' => 'getXDecPag',
         'g_ibs_cred_pres' => 'getGIbsCredPres',
         'g_cbs_cred_pres' => 'getGCbsCredPres'
     ];
@@ -264,6 +270,7 @@ class NfeSefazCredPresOper implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         $this->setIfExists('v_bc_cred_pres', $data ?? [], null);
         $this->setIfExists('c_cred_pres', $data ?? [], null);
+        $this->setIfExists('x_dec_pag', $data ?? [], null);
         $this->setIfExists('g_ibs_cred_pres', $data ?? [], null);
         $this->setIfExists('g_cbs_cred_pres', $data ?? [], null);
     }
@@ -389,6 +396,40 @@ class NfeSefazCredPresOper implements ModelInterface, ArrayAccess, \JsonSerializ
             }
         }
         $this->container['c_cred_pres'] = $c_cred_pres;
+
+        return $this;
+    }
+
+    /**
+     * Gets x_dec_pag
+     *
+     * @return string|null
+     */
+    public function getXDecPag()
+    {
+        return $this->container['x_dec_pag'];
+    }
+
+    /**
+     * Sets x_dec_pag
+     *
+     * @param string|null $x_dec_pag Declaração de Pagamento ao Fornecedor. Preencher quando exigido pelo indicador `indDecPag` da tabela `cCredPres` (Anexo IV da NT 2025.002).    Só são aceitos os dois textos abaixo, exatamente como estão (com ou sem acentuação):  * \"Declaro, para fins de apropriação do crédito presumido solicitado, relativo à operação registrada no documento fiscal eletrônico: I - já ter efetuado o pagamento integral do valor da operação ao fornecedor, nos termos do art. 126, § 5º, II, da Lei Complementar nº 214, de 16 de janeiro de 2025; II - estar ciente de que a prestação de declaração falsa sujeita-me às penalidades administrativas e sanções penais previstas na legislação, sem prejuízo do estorno do crédito indevidamente apropriado com os acréscimos legais.\"  * \"Declaro, para fins de apropriacao do credito presumido solicitado, relativo a operacao registrada no documento fiscal eletronico: I - ja ter efetuado o pagamento integral do valor da operacao ao fornecedor, nos termos do art. 126, paragrafo 5o, II, da Lei Complementar no 214, de 16 de janeiro de 2025; II - estar ciente de que a prestacao de declaracao falsa sujeita-me as penalidades administrativas e sancoes penais previstas na legislacao, sem prejuizo do estorno do credito indevidamente apropriado com os acrescimos legais.\"
+     *
+     * @return self
+     */
+    public function setXDecPag($x_dec_pag)
+    {
+        if (is_null($x_dec_pag)) {
+            array_push($this->openAPINullablesSetToNull, 'x_dec_pag');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('x_dec_pag', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['x_dec_pag'] = $x_dec_pag;
 
         return $this;
     }

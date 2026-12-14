@@ -58,6 +58,7 @@ class NfeSefazGCBS implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'p_cbs' => 'float',
+        'ind_transicao408' => 'int',
         'g_dif' => '\ACBrAPI\Model\NfeSefazDif',
         'g_dev_trib' => '\ACBrAPI\Model\NfeSefazDevTrib',
         'g_red' => '\ACBrAPI\Model\NfeSefazRed',
@@ -74,6 +75,7 @@ class NfeSefazGCBS implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'p_cbs' => null,
+        'ind_transicao408' => null,
         'g_dif' => null,
         'g_dev_trib' => null,
         'g_red' => null,
@@ -88,6 +90,7 @@ class NfeSefazGCBS implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'p_cbs' => true,
+		'ind_transicao408' => true,
 		'g_dif' => false,
 		'g_dev_trib' => false,
 		'g_red' => false,
@@ -182,6 +185,7 @@ class NfeSefazGCBS implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'p_cbs' => 'pCBS',
+        'ind_transicao408' => 'indTransicao408',
         'g_dif' => 'gDif',
         'g_dev_trib' => 'gDevTrib',
         'g_red' => 'gRed',
@@ -196,6 +200,7 @@ class NfeSefazGCBS implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'p_cbs' => 'setPCbs',
+        'ind_transicao408' => 'setIndTransicao408',
         'g_dif' => 'setGDif',
         'g_dev_trib' => 'setGDevTrib',
         'g_red' => 'setGRed',
@@ -210,6 +215,7 @@ class NfeSefazGCBS implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'p_cbs' => 'getPCbs',
+        'ind_transicao408' => 'getIndTransicao408',
         'g_dif' => 'getGDif',
         'g_dev_trib' => 'getGDevTrib',
         'g_red' => 'getGRed',
@@ -275,6 +281,7 @@ class NfeSefazGCBS implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(array $data = null)
     {
         $this->setIfExists('p_cbs', $data ?? [], null);
+        $this->setIfExists('ind_transicao408', $data ?? [], null);
         $this->setIfExists('g_dif', $data ?? [], null);
         $this->setIfExists('g_dev_trib', $data ?? [], null);
         $this->setIfExists('g_red', $data ?? [], null);
@@ -373,6 +380,40 @@ class NfeSefazGCBS implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['p_cbs'] = $p_cbs;
+
+        return $this;
+    }
+
+    /**
+     * Gets ind_transicao408
+     *
+     * @return int|null
+     */
+    public function getIndTransicao408()
+    {
+        return $this->container['ind_transicao408'];
+    }
+
+    /**
+     * Sets ind_transicao408
+     *
+     * @param int|null $ind_transicao408 Indicador de que o fornecimento se enquadra na situação do Artigo 408 da LC 214/25 (fornecimento tributado pelo PIS e COFINS).    Informar 1 somente nesse caso; então o `pCBS` pode ser zero. Só na NF-e (modelo 55) com `finNFe` 1 (normal) ou 2 (complementar).
+     *
+     * @return self
+     */
+    public function setIndTransicao408($ind_transicao408)
+    {
+        if (is_null($ind_transicao408)) {
+            array_push($this->openAPINullablesSetToNull, 'ind_transicao408');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ind_transicao408', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ind_transicao408'] = $ind_transicao408;
 
         return $this;
     }

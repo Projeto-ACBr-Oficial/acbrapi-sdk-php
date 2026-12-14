@@ -66,7 +66,9 @@ class NfeSefazDest implements ModelInterface, ArrayAccess, \JsonSerializable
         'ie' => 'string',
         'isuf' => 'string',
         'im' => 'string',
-        'email' => 'string'
+        'email' => 'string',
+        'c_cib_obra' => 'string',
+        'g_identificacao_adicional' => '\ACBrAPI\Model\NfeSefazIdentificacaoAdicional'
     ];
 
     /**
@@ -86,7 +88,9 @@ class NfeSefazDest implements ModelInterface, ArrayAccess, \JsonSerializable
         'ie' => null,
         'isuf' => null,
         'im' => null,
-        'email' => null
+        'email' => null,
+        'c_cib_obra' => null,
+        'g_identificacao_adicional' => null
     ];
 
     /**
@@ -104,7 +108,9 @@ class NfeSefazDest implements ModelInterface, ArrayAccess, \JsonSerializable
 		'ie' => true,
 		'isuf' => true,
 		'im' => true,
-		'email' => true
+		'email' => true,
+		'c_cib_obra' => true,
+		'g_identificacao_adicional' => false
     ];
 
     /**
@@ -202,7 +208,9 @@ class NfeSefazDest implements ModelInterface, ArrayAccess, \JsonSerializable
         'ie' => 'IE',
         'isuf' => 'ISUF',
         'im' => 'IM',
-        'email' => 'email'
+        'email' => 'email',
+        'c_cib_obra' => 'cCIBObra',
+        'g_identificacao_adicional' => 'gIdentificacaoAdicional'
     ];
 
     /**
@@ -220,7 +228,9 @@ class NfeSefazDest implements ModelInterface, ArrayAccess, \JsonSerializable
         'ie' => 'setIe',
         'isuf' => 'setIsuf',
         'im' => 'setIm',
-        'email' => 'setEmail'
+        'email' => 'setEmail',
+        'c_cib_obra' => 'setCCibObra',
+        'g_identificacao_adicional' => 'setGIdentificacaoAdicional'
     ];
 
     /**
@@ -238,7 +248,9 @@ class NfeSefazDest implements ModelInterface, ArrayAccess, \JsonSerializable
         'ie' => 'getIe',
         'isuf' => 'getIsuf',
         'im' => 'getIm',
-        'email' => 'getEmail'
+        'email' => 'getEmail',
+        'c_cib_obra' => 'getCCibObra',
+        'g_identificacao_adicional' => 'getGIdentificacaoAdicional'
     ];
 
     /**
@@ -308,6 +320,8 @@ class NfeSefazDest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('isuf', $data ?? [], null);
         $this->setIfExists('im', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
+        $this->setIfExists('c_cib_obra', $data ?? [], null);
+        $this->setIfExists('g_identificacao_adicional', $data ?? [], null);
     }
 
     /**
@@ -374,6 +388,10 @@ class NfeSefazDest implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['email']) && (mb_strlen($this->container['email']) < 1)) {
             $invalidProperties[] = "invalid value for 'email', the character length must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['c_cib_obra']) && (mb_strlen($this->container['c_cib_obra']) > 12)) {
+            $invalidProperties[] = "invalid value for 'c_cib_obra', the character length must be smaller than or equal to 12.";
         }
 
         return $invalidProperties;
@@ -753,6 +771,71 @@ class NfeSefazDest implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['email'] = $email;
+
+        return $this;
+    }
+
+    /**
+     * Gets c_cib_obra
+     *
+     * @return string|null
+     */
+    public function getCCibObra()
+    {
+        return $this->container['c_cib_obra'];
+    }
+
+    /**
+     * Sets c_cib_obra
+     *
+     * @param string|null $c_cib_obra Código do CIB-Obras (Cadastro Imobiliário Brasileiro para Obras, do Sinter) ou número do CNO (Cadastro Nacional de Obras), com 12 caracteres.
+     *
+     * @return self
+     */
+    public function setCCibObra($c_cib_obra)
+    {
+        if (is_null($c_cib_obra)) {
+            array_push($this->openAPINullablesSetToNull, 'c_cib_obra');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('c_cib_obra', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($c_cib_obra) && (mb_strlen($c_cib_obra) > 12)) {
+            throw new \InvalidArgumentException('invalid length for $c_cib_obra when calling NfeSefazDest., must be smaller than or equal to 12.');
+        }
+
+        $this->container['c_cib_obra'] = $c_cib_obra;
+
+        return $this;
+    }
+
+    /**
+     * Gets g_identificacao_adicional
+     *
+     * @return \ACBrAPI\Model\NfeSefazIdentificacaoAdicional|null
+     */
+    public function getGIdentificacaoAdicional()
+    {
+        return $this->container['g_identificacao_adicional'];
+    }
+
+    /**
+     * Sets g_identificacao_adicional
+     *
+     * @param \ACBrAPI\Model\NfeSefazIdentificacaoAdicional|null $g_identificacao_adicional g_identificacao_adicional
+     *
+     * @return self
+     */
+    public function setGIdentificacaoAdicional($g_identificacao_adicional)
+    {
+        if (is_null($g_identificacao_adicional)) {
+            throw new \InvalidArgumentException('non-nullable g_identificacao_adicional cannot be null');
+        }
+        $this->container['g_identificacao_adicional'] = $g_identificacao_adicional;
 
         return $this;
     }

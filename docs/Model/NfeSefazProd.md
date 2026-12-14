@@ -17,6 +17,7 @@ Nome | Tipo | Descrição | Comentários
 **g_cred** | [**\ACBrAPI\Model\NfeSefazGCred[]**](NfeSefazGCred.md) |  | [optional]
 **tp_cred_pres_ibszfm** | **int** | Classificação para subapuração do IBS na ZFM. | [optional]
 **extipi** | **string** | Código EX TIPI (3 posições). | [optional]
+**n_dpi** | **string** | Número do DPI - Demonstrativo de Produto Internado.    Formato &#x60;AAAANNNNNNNNNND&#x60;: ano de criação do demonstrativo, número sequencial e dígito verificador (módulo 11, como o da chave de acesso).    Somente NF-e (modelo 55); na NFC-e a SEFAZ rejeita. Exige o grupo do Imposto de Importação (&#x60;imposto.II&#x60;) no item. | [optional]
 **cfop** | **string** | Cfop. |
 **u_com** | **string** | Unidade comercial. |
 **q_com** | **float** | Quantidade Comercial  do produto, alterado para aceitar de 0 a 4 casas decimais e 11 inteiros. |
@@ -34,7 +35,7 @@ Nome | Tipo | Descrição | Comentários
 **v_desc** | **float** | Valor do Desconto. | [optional]
 **v_outro** | **float** | Outras despesas acessórias. | [optional]
 **ind_tot** | **int** | Este campo deverá ser preenchido com:  * 0 - o valor do item (vProd) não compõe o valor total da NF-e (vProd)  * 1 - o valor do item (vProd) compõe o valor total da NF-e (vProd) |
-**ind_bem_movel_usado** | **int** | Indicador de fornecimento de bem móvel usado: 1-Bem Móvel Usado. | [optional]
+**ind_bem_movel_usado** | **int** | Indicador de fornecimento de bem móvel usado:  * 1 - Aquisição ou revenda de Bem Móvel Usado: somente para aquisição ou fornecimento de bem móvel usado adquirido de pessoa física que não seja contribuinte ou que seja inscrita como MEI, nos termos do art. 171 da LC 214/25  * 2 - Venda de Bens de Capital Usados: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 406 da LC 214/25  * 3 - Revenda de Bens de Capital: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 407 da LC 214/25    A partir do PL_010i o valor 1 passou a cobrir aquisição **ou revenda** de bem móvel usado. Não permitido na NFC-e (modelo 65). Com 2 ou 3, informar o grupo &#x60;gRedBC&#x60; no &#x60;gIBSCBS&#x60; do item. | [optional]
 **c_ativ_sn** | **string** | Código de atividade do Simples Nacional:  * 01 - Revenda de mercadorias, venda de mercadorias industrializadas pelo contribuinte - Anexo I  * 02 - Operações com os demais bens materiais, sem incidência de ICMS - Anexo I  * 03 - Venda de mercadorias industrializadas pelo contribuinte, com industrialização incentivada na Zona Franca de Manaus - Anexo II  * 04 - Operações com os demais bens materiais, com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS - Anexo II  * 90 - Operações não Tributáveis  Observação: informar somente quando o emitente for optante do Simples Nacional ou estiver com opção pendente. | [optional]
 **di** | [**\ACBrAPI\Model\NfeSefazDI[]**](NfeSefazDI.md) |  | [optional]
 **det_export** | [**\ACBrAPI\Model\NfeSefazDetExport[]**](NfeSefazDetExport.md) |  | [optional]
@@ -49,5 +50,6 @@ Nome | Tipo | Descrição | Comentários
 **arma** | [**\ACBrAPI\Model\NfeSefazArma[]**](NfeSefazArma.md) |  | [optional]
 **comb** | [**\ACBrAPI\Model\NfeSefazComb**](NfeSefazComb.md) |  | [optional]
 **n_recopi** | **string** | Número do RECOPI. | [optional]
+**ident_prod** | [**\ACBrAPI\Model\NfeSefazIdentProd**](NfeSefazIdentProd.md) |  | [optional]
 
 [[Voltar à lista de DTOs]](../../README.md#models) [[Voltar à lista de API]](../../README.md#endpoints) [[Voltar ao README]](../../README.md)

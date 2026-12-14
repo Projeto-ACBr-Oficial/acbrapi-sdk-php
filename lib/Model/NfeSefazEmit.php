@@ -68,7 +68,9 @@ class NfeSefazEmit implements ModelInterface, ArrayAccess, \JsonSerializable
         'cnae' => 'string',
         'crt' => 'int',
         'tp_regime_ibscbs' => 'int',
-        'isuf_emit' => 'string'
+        'isuf_emit' => 'string',
+        'g_identificacao_adicional' => '\ACBrAPI\Model\NfeSefazIdentificacaoAdicional',
+        'g_contranota_pr' => '\ACBrAPI\Model\NfeSefazGContranotaPR'
     ];
 
     /**
@@ -90,7 +92,9 @@ class NfeSefazEmit implements ModelInterface, ArrayAccess, \JsonSerializable
         'cnae' => null,
         'crt' => null,
         'tp_regime_ibscbs' => null,
-        'isuf_emit' => null
+        'isuf_emit' => null,
+        'g_identificacao_adicional' => null,
+        'g_contranota_pr' => null
     ];
 
     /**
@@ -110,7 +114,9 @@ class NfeSefazEmit implements ModelInterface, ArrayAccess, \JsonSerializable
 		'cnae' => true,
 		'crt' => true,
 		'tp_regime_ibscbs' => true,
-		'isuf_emit' => true
+		'isuf_emit' => true,
+		'g_identificacao_adicional' => false,
+		'g_contranota_pr' => false
     ];
 
     /**
@@ -210,7 +216,9 @@ class NfeSefazEmit implements ModelInterface, ArrayAccess, \JsonSerializable
         'cnae' => 'CNAE',
         'crt' => 'CRT',
         'tp_regime_ibscbs' => 'tpRegimeIBSCBS',
-        'isuf_emit' => 'ISUFEmit'
+        'isuf_emit' => 'ISUFEmit',
+        'g_identificacao_adicional' => 'gIdentificacaoAdicional',
+        'g_contranota_pr' => 'gContranotaPR'
     ];
 
     /**
@@ -230,7 +238,9 @@ class NfeSefazEmit implements ModelInterface, ArrayAccess, \JsonSerializable
         'cnae' => 'setCnae',
         'crt' => 'setCrt',
         'tp_regime_ibscbs' => 'setTpRegimeIbscbs',
-        'isuf_emit' => 'setIsufEmit'
+        'isuf_emit' => 'setIsufEmit',
+        'g_identificacao_adicional' => 'setGIdentificacaoAdicional',
+        'g_contranota_pr' => 'setGContranotaPr'
     ];
 
     /**
@@ -250,7 +260,9 @@ class NfeSefazEmit implements ModelInterface, ArrayAccess, \JsonSerializable
         'cnae' => 'getCnae',
         'crt' => 'getCrt',
         'tp_regime_ibscbs' => 'getTpRegimeIbscbs',
-        'isuf_emit' => 'getIsufEmit'
+        'isuf_emit' => 'getIsufEmit',
+        'g_identificacao_adicional' => 'getGIdentificacaoAdicional',
+        'g_contranota_pr' => 'getGContranotaPr'
     ];
 
     /**
@@ -322,6 +334,8 @@ class NfeSefazEmit implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('crt', $data ?? [], null);
         $this->setIfExists('tp_regime_ibscbs', $data ?? [], null);
         $this->setIfExists('isuf_emit', $data ?? [], null);
+        $this->setIfExists('g_identificacao_adicional', $data ?? [], null);
+        $this->setIfExists('g_contranota_pr', $data ?? [], null);
     }
 
     /**
@@ -840,6 +854,60 @@ class NfeSefazEmit implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['isuf_emit'] = $isuf_emit;
+
+        return $this;
+    }
+
+    /**
+     * Gets g_identificacao_adicional
+     *
+     * @return \ACBrAPI\Model\NfeSefazIdentificacaoAdicional|null
+     */
+    public function getGIdentificacaoAdicional()
+    {
+        return $this->container['g_identificacao_adicional'];
+    }
+
+    /**
+     * Sets g_identificacao_adicional
+     *
+     * @param \ACBrAPI\Model\NfeSefazIdentificacaoAdicional|null $g_identificacao_adicional g_identificacao_adicional
+     *
+     * @return self
+     */
+    public function setGIdentificacaoAdicional($g_identificacao_adicional)
+    {
+        if (is_null($g_identificacao_adicional)) {
+            throw new \InvalidArgumentException('non-nullable g_identificacao_adicional cannot be null');
+        }
+        $this->container['g_identificacao_adicional'] = $g_identificacao_adicional;
+
+        return $this;
+    }
+
+    /**
+     * Gets g_contranota_pr
+     *
+     * @return \ACBrAPI\Model\NfeSefazGContranotaPR|null
+     */
+    public function getGContranotaPr()
+    {
+        return $this->container['g_contranota_pr'];
+    }
+
+    /**
+     * Sets g_contranota_pr
+     *
+     * @param \ACBrAPI\Model\NfeSefazGContranotaPR|null $g_contranota_pr g_contranota_pr
+     *
+     * @return self
+     */
+    public function setGContranotaPr($g_contranota_pr)
+    {
+        if (is_null($g_contranota_pr)) {
+            throw new \InvalidArgumentException('non-nullable g_contranota_pr cannot be null');
+        }
+        $this->container['g_contranota_pr'] = $g_contranota_pr;
 
         return $this;
     }

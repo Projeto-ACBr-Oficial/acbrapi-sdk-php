@@ -64,7 +64,8 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
         'inf_ad_prod' => 'string',
         'obs_item' => '\ACBrAPI\Model\NfeSefazObsItem',
         'v_item' => 'float',
-        'dfe_referenciado' => '\ACBrAPI\Model\NfeSefazDFeReferenciado'
+        'dfe_referenciado' => '\ACBrAPI\Model\NfeSefazDFeReferenciado[]',
+        'g_pag_antecipado' => '\ACBrAPI\Model\NfeSefazDetGPagAntecipado'
     ];
 
     /**
@@ -82,7 +83,8 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
         'inf_ad_prod' => null,
         'obs_item' => null,
         'v_item' => null,
-        'dfe_referenciado' => null
+        'dfe_referenciado' => null,
+        'g_pag_antecipado' => null
     ];
 
     /**
@@ -98,7 +100,8 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
 		'inf_ad_prod' => true,
 		'obs_item' => false,
 		'v_item' => true,
-		'dfe_referenciado' => false
+		'dfe_referenciado' => false,
+		'g_pag_antecipado' => false
     ];
 
     /**
@@ -194,7 +197,8 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
         'inf_ad_prod' => 'infAdProd',
         'obs_item' => 'obsItem',
         'v_item' => 'vItem',
-        'dfe_referenciado' => 'DFeReferenciado'
+        'dfe_referenciado' => 'DFeReferenciado',
+        'g_pag_antecipado' => 'gPagAntecipado'
     ];
 
     /**
@@ -210,7 +214,8 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
         'inf_ad_prod' => 'setInfAdProd',
         'obs_item' => 'setObsItem',
         'v_item' => 'setVItem',
-        'dfe_referenciado' => 'setDfeReferenciado'
+        'dfe_referenciado' => 'setDfeReferenciado',
+        'g_pag_antecipado' => 'setGPagAntecipado'
     ];
 
     /**
@@ -226,7 +231,8 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
         'inf_ad_prod' => 'getInfAdProd',
         'obs_item' => 'getObsItem',
         'v_item' => 'getVItem',
-        'dfe_referenciado' => 'getDfeReferenciado'
+        'dfe_referenciado' => 'getDfeReferenciado',
+        'g_pag_antecipado' => 'getGPagAntecipado'
     ];
 
     /**
@@ -294,6 +300,7 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('obs_item', $data ?? [], null);
         $this->setIfExists('v_item', $data ?? [], null);
         $this->setIfExists('dfe_referenciado', $data ?? [], null);
+        $this->setIfExists('g_pag_antecipado', $data ?? [], null);
     }
 
     /**
@@ -350,6 +357,10 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['v_item']) && ($this->container['v_item'] < 0)) {
             $invalidProperties[] = "invalid value for 'v_item', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['dfe_referenciado']) && (count($this->container['dfe_referenciado']) > 99)) {
+            $invalidProperties[] = "invalid value for 'dfe_referenciado', number of items must be less than or equal to 99.";
         }
 
         return $invalidProperties;
@@ -600,7 +611,7 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets dfe_referenciado
      *
-     * @return \ACBrAPI\Model\NfeSefazDFeReferenciado|null
+     * @return \ACBrAPI\Model\NfeSefazDFeReferenciado[]|null
      */
     public function getDfeReferenciado()
     {
@@ -610,7 +621,7 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets dfe_referenciado
      *
-     * @param \ACBrAPI\Model\NfeSefazDFeReferenciado|null $dfe_referenciado dfe_referenciado
+     * @param \ACBrAPI\Model\NfeSefazDFeReferenciado[]|null $dfe_referenciado dfe_referenciado
      *
      * @return self
      */
@@ -619,7 +630,38 @@ class NfeSefazDet implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($dfe_referenciado)) {
             throw new \InvalidArgumentException('non-nullable dfe_referenciado cannot be null');
         }
+
+        if ((count($dfe_referenciado) > 99)) {
+            throw new \InvalidArgumentException('invalid value for $dfe_referenciado when calling NfeSefazDet., number of items must be less than or equal to 99.');
+        }
         $this->container['dfe_referenciado'] = $dfe_referenciado;
+
+        return $this;
+    }
+
+    /**
+     * Gets g_pag_antecipado
+     *
+     * @return \ACBrAPI\Model\NfeSefazDetGPagAntecipado|null
+     */
+    public function getGPagAntecipado()
+    {
+        return $this->container['g_pag_antecipado'];
+    }
+
+    /**
+     * Sets g_pag_antecipado
+     *
+     * @param \ACBrAPI\Model\NfeSefazDetGPagAntecipado|null $g_pag_antecipado g_pag_antecipado
+     *
+     * @return self
+     */
+    public function setGPagAntecipado($g_pag_antecipado)
+    {
+        if (is_null($g_pag_antecipado)) {
+            throw new \InvalidArgumentException('non-nullable g_pag_antecipado cannot be null');
+        }
+        $this->container['g_pag_antecipado'] = $g_pag_antecipado;
 
         return $this;
     }

@@ -65,7 +65,7 @@ class NfeSefazTribNFe implements ModelInterface, ArrayAccess, \JsonSerializable
         'g_transf_cred' => '\ACBrAPI\Model\NfeSefazTransfCred',
         'g_ajuste_compet' => '\ACBrAPI\Model\NfeSefazAjusteCompet',
         'g_trib_sn' => '\ACBrAPI\Model\NfeSefazTribSN',
-        'g_estorno_cred' => '\ACBrAPI\Model\NfeSefazEstornoCred',
+        'g_estorno_cred' => '\ACBrAPI\Model\NfeSefazEstornoCredNFe',
         'g_cred_pres_oper' => '\ACBrAPI\Model\NfeSefazCredPresOper',
         'g_cred_pres_ibszfm' => '\ACBrAPI\Model\NfeSefazCredPresIBSZFM'
     ];
@@ -443,7 +443,7 @@ class NfeSefazTribNFe implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ind_doacao
      *
-     * @param int|null $ind_doacao Indica se a operação é de doação.
+     * @param int|null $ind_doacao Indica se a operação é de doação ou amostra grátis.
      *
      * @return self
      */
@@ -602,7 +602,7 @@ class NfeSefazTribNFe implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets g_estorno_cred
      *
-     * @return \ACBrAPI\Model\NfeSefazEstornoCred|null
+     * @return \ACBrAPI\Model\NfeSefazEstornoCredNFe|null
      */
     public function getGEstornoCred()
     {
@@ -612,7 +612,7 @@ class NfeSefazTribNFe implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets g_estorno_cred
      *
-     * @param \ACBrAPI\Model\NfeSefazEstornoCred|null $g_estorno_cred g_estorno_cred
+     * @param \ACBrAPI\Model\NfeSefazEstornoCredNFe|null $g_estorno_cred g_estorno_cred
      *
      * @return self
      */

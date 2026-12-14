@@ -34,7 +34,7 @@ use \ACBrAPI\ObjectSerializer;
  * NfeSefazDFeReferenciado Class Doc Comment
  *
  * @category Class
- * @description Referenciamento de item de outros DFe.
+ * @description Referenciamento de item de outros DFe.  Informe como lista (até 99 itens). Por compatibilidade, um objeto único (formato anterior ao PL_010i) continua aceito e é tratado como lista de um item; esse formato está obsoleto.
  * @package  ACBrAPI
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,7 +58,8 @@ class NfeSefazDFeReferenciado implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPITypes = [
         'chave_acesso' => 'string',
-        'n_item' => 'int'
+        'n_item' => 'int',
+        'ind_ref_perda' => 'int'
     ];
 
     /**
@@ -70,7 +71,8 @@ class NfeSefazDFeReferenciado implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPIFormats = [
         'chave_acesso' => null,
-        'n_item' => null
+        'n_item' => null,
+        'ind_ref_perda' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class NfeSefazDFeReferenciado implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static array $openAPINullables = [
         'chave_acesso' => true,
-		'n_item' => true
+		'n_item' => true,
+		'ind_ref_perda' => true
     ];
 
     /**
@@ -170,7 +173,8 @@ class NfeSefazDFeReferenciado implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $attributeMap = [
         'chave_acesso' => 'chaveAcesso',
-        'n_item' => 'nItem'
+        'n_item' => 'nItem',
+        'ind_ref_perda' => 'indRefPerda'
     ];
 
     /**
@@ -180,7 +184,8 @@ class NfeSefazDFeReferenciado implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $setters = [
         'chave_acesso' => 'setChaveAcesso',
-        'n_item' => 'setNItem'
+        'n_item' => 'setNItem',
+        'ind_ref_perda' => 'setIndRefPerda'
     ];
 
     /**
@@ -190,7 +195,8 @@ class NfeSefazDFeReferenciado implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $getters = [
         'chave_acesso' => 'getChaveAcesso',
-        'n_item' => 'getNItem'
+        'n_item' => 'getNItem',
+        'ind_ref_perda' => 'getIndRefPerda'
     ];
 
     /**
@@ -252,6 +258,7 @@ class NfeSefazDFeReferenciado implements ModelInterface, ArrayAccess, \JsonSeria
     {
         $this->setIfExists('chave_acesso', $data ?? [], null);
         $this->setIfExists('n_item', $data ?? [], null);
+        $this->setIfExists('ind_ref_perda', $data ?? [], null);
     }
 
     /**
@@ -387,6 +394,40 @@ class NfeSefazDFeReferenciado implements ModelInterface, ArrayAccess, \JsonSeria
         }
 
         $this->container['n_item'] = $n_item;
+
+        return $this;
+    }
+
+    /**
+     * Gets ind_ref_perda
+     *
+     * @return int|null
+     */
+    public function getIndRefPerda()
+    {
+        return $this->container['ind_ref_perda'];
+    }
+
+    /**
+     * Sets ind_ref_perda
+     *
+     * @param int|null $ind_ref_perda Indicador do tributo a ser estornado do DF-e referenciado:  * 1 - IBS/CBS  * 2 - ICMS  * 3 - IBS/CBS e ICMS
+     *
+     * @return self
+     */
+    public function setIndRefPerda($ind_ref_perda)
+    {
+        if (is_null($ind_ref_perda)) {
+            array_push($this->openAPINullablesSetToNull, 'ind_ref_perda');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ind_ref_perda', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ind_ref_perda'] = $ind_ref_perda;
 
         return $this;
     }

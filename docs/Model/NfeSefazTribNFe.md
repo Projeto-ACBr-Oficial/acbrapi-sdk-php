@@ -6,13 +6,13 @@ Nome | Tipo | Descrição | Comentários
 ------------ | ------------- | ------------- | -------------
 **cst** | **string** | Código Situação Tributária do IBS/CBS. |
 **c_class_trib** | **string** |  | [optional]
-**ind_doacao** | **int** | Indica se a operação é de doação. | [optional]
+**ind_doacao** | **int** | Indica se a operação é de doação ou amostra grátis. | [optional]
 **g_ibscbs** | [**\ACBrAPI\Model\NfeSefazCIBSNFe**](NfeSefazCIBSNFe.md) |  | [optional]
 **g_ibscbs_mono** | [**\ACBrAPI\Model\NfeSefazMonofasia**](NfeSefazMonofasia.md) |  | [optional]
 **g_transf_cred** | [**\ACBrAPI\Model\NfeSefazTransfCred**](NfeSefazTransfCred.md) |  | [optional]
 **g_ajuste_compet** | [**\ACBrAPI\Model\NfeSefazAjusteCompet**](NfeSefazAjusteCompet.md) |  | [optional]
 **g_trib_sn** | [**\ACBrAPI\Model\NfeSefazTribSN**](NfeSefazTribSN.md) |  | [optional]
-**g_estorno_cred** | [**\ACBrAPI\Model\NfeSefazEstornoCred**](NfeSefazEstornoCred.md) |  | [optional]
+**g_estorno_cred** | [**\ACBrAPI\Model\NfeSefazEstornoCredNFe**](NfeSefazEstornoCredNFe.md) |  | [optional]
 **g_cred_pres_oper** | [**\ACBrAPI\Model\NfeSefazCredPresOper**](NfeSefazCredPresOper.md) |  | [optional]
 **g_cred_pres_ibszfm** | [**\ACBrAPI\Model\NfeSefazCredPresIBSZFM**](NfeSefazCredPresIBSZFM.md) |  | [optional]
 

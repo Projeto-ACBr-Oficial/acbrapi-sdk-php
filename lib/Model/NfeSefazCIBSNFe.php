@@ -57,6 +57,7 @@ class NfeSefazCIBSNFe implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'v_bc' => 'float',
+        'g_red_bc' => '\ACBrAPI\Model\NfeSefazGRedBC',
         'g_ibsuf' => '\ACBrAPI\Model\NfeSefazGIBSUF',
         'g_ibs_mun' => '\ACBrAPI\Model\NfeSefazGIBSMun',
         'v_ibs' => 'float',
@@ -74,6 +75,7 @@ class NfeSefazCIBSNFe implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'v_bc' => null,
+        'g_red_bc' => null,
         'g_ibsuf' => null,
         'g_ibs_mun' => null,
         'v_ibs' => null,
@@ -89,6 +91,7 @@ class NfeSefazCIBSNFe implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'v_bc' => true,
+		'g_red_bc' => false,
 		'g_ibsuf' => false,
 		'g_ibs_mun' => false,
 		'v_ibs' => true,
@@ -184,6 +187,7 @@ class NfeSefazCIBSNFe implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'v_bc' => 'vBC',
+        'g_red_bc' => 'gRedBC',
         'g_ibsuf' => 'gIBSUF',
         'g_ibs_mun' => 'gIBSMun',
         'v_ibs' => 'vIBS',
@@ -199,6 +203,7 @@ class NfeSefazCIBSNFe implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'v_bc' => 'setVBc',
+        'g_red_bc' => 'setGRedBc',
         'g_ibsuf' => 'setGIbsuf',
         'g_ibs_mun' => 'setGIbsMun',
         'v_ibs' => 'setVIbs',
@@ -214,6 +219,7 @@ class NfeSefazCIBSNFe implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'v_bc' => 'getVBc',
+        'g_red_bc' => 'getGRedBc',
         'g_ibsuf' => 'getGIbsuf',
         'g_ibs_mun' => 'getGIbsMun',
         'v_ibs' => 'getVIbs',
@@ -280,6 +286,7 @@ class NfeSefazCIBSNFe implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(array $data = null)
     {
         $this->setIfExists('v_bc', $data ?? [], null);
+        $this->setIfExists('g_red_bc', $data ?? [], null);
         $this->setIfExists('g_ibsuf', $data ?? [], null);
         $this->setIfExists('g_ibs_mun', $data ?? [], null);
         $this->setIfExists('v_ibs', $data ?? [], null);
@@ -388,6 +395,33 @@ class NfeSefazCIBSNFe implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['v_bc'] = $v_bc;
+
+        return $this;
+    }
+
+    /**
+     * Gets g_red_bc
+     *
+     * @return \ACBrAPI\Model\NfeSefazGRedBC|null
+     */
+    public function getGRedBc()
+    {
+        return $this->container['g_red_bc'];
+    }
+
+    /**
+     * Sets g_red_bc
+     *
+     * @param \ACBrAPI\Model\NfeSefazGRedBC|null $g_red_bc g_red_bc
+     *
+     * @return self
+     */
+    public function setGRedBc($g_red_bc)
+    {
+        if (is_null($g_red_bc)) {
+            throw new \InvalidArgumentException('non-nullable g_red_bc cannot be null');
+        }
+        $this->container['g_red_bc'] = $g_red_bc;
 
         return $this;
     }

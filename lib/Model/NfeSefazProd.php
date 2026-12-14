@@ -70,6 +70,7 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'g_cred' => '\ACBrAPI\Model\NfeSefazGCred[]',
         'tp_cred_pres_ibszfm' => 'int',
         'extipi' => 'string',
+        'n_dpi' => 'string',
         'cfop' => 'string',
         'u_com' => 'string',
         'q_com' => 'float',
@@ -101,7 +102,8 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'med' => '\ACBrAPI\Model\NfeSefazMed',
         'arma' => '\ACBrAPI\Model\NfeSefazArma[]',
         'comb' => '\ACBrAPI\Model\NfeSefazComb',
-        'n_recopi' => 'string'
+        'n_recopi' => 'string',
+        'ident_prod' => '\ACBrAPI\Model\NfeSefazIdentProd'
     ];
 
     /**
@@ -125,6 +127,7 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'g_cred' => null,
         'tp_cred_pres_ibszfm' => null,
         'extipi' => null,
+        'n_dpi' => null,
         'cfop' => null,
         'u_com' => null,
         'q_com' => null,
@@ -156,7 +159,8 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'med' => null,
         'arma' => null,
         'comb' => null,
-        'n_recopi' => null
+        'n_recopi' => null,
+        'ident_prod' => null
     ];
 
     /**
@@ -178,6 +182,7 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
 		'g_cred' => false,
 		'tp_cred_pres_ibszfm' => true,
 		'extipi' => true,
+		'n_dpi' => true,
 		'cfop' => true,
 		'u_com' => true,
 		'q_com' => true,
@@ -209,7 +214,8 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
 		'med' => false,
 		'arma' => false,
 		'comb' => false,
-		'n_recopi' => true
+		'n_recopi' => true,
+		'ident_prod' => false
     ];
 
     /**
@@ -311,6 +317,7 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'g_cred' => 'gCred',
         'tp_cred_pres_ibszfm' => 'tpCredPresIBSZFM',
         'extipi' => 'EXTIPI',
+        'n_dpi' => 'nDPI',
         'cfop' => 'CFOP',
         'u_com' => 'uCom',
         'q_com' => 'qCom',
@@ -342,7 +349,8 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'med' => 'med',
         'arma' => 'arma',
         'comb' => 'comb',
-        'n_recopi' => 'nRECOPI'
+        'n_recopi' => 'nRECOPI',
+        'ident_prod' => 'identProd'
     ];
 
     /**
@@ -364,6 +372,7 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'g_cred' => 'setGCred',
         'tp_cred_pres_ibszfm' => 'setTpCredPresIbszfm',
         'extipi' => 'setExtipi',
+        'n_dpi' => 'setNDpi',
         'cfop' => 'setCfop',
         'u_com' => 'setUCom',
         'q_com' => 'setQCom',
@@ -395,7 +404,8 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'med' => 'setMed',
         'arma' => 'setArma',
         'comb' => 'setComb',
-        'n_recopi' => 'setNRecopi'
+        'n_recopi' => 'setNRecopi',
+        'ident_prod' => 'setIdentProd'
     ];
 
     /**
@@ -417,6 +427,7 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'g_cred' => 'getGCred',
         'tp_cred_pres_ibszfm' => 'getTpCredPresIbszfm',
         'extipi' => 'getExtipi',
+        'n_dpi' => 'getNDpi',
         'cfop' => 'getCfop',
         'u_com' => 'getUCom',
         'q_com' => 'getQCom',
@@ -448,7 +459,8 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         'med' => 'getMed',
         'arma' => 'getArma',
         'comb' => 'getComb',
-        'n_recopi' => 'getNRecopi'
+        'n_recopi' => 'getNRecopi',
+        'ident_prod' => 'getIdentProd'
     ];
 
     /**
@@ -521,6 +533,7 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('g_cred', $data ?? [], null);
         $this->setIfExists('tp_cred_pres_ibszfm', $data ?? [], null);
         $this->setIfExists('extipi', $data ?? [], null);
+        $this->setIfExists('n_dpi', $data ?? [], null);
         $this->setIfExists('cfop', $data ?? [], null);
         $this->setIfExists('u_com', $data ?? [], null);
         $this->setIfExists('q_com', $data ?? [], null);
@@ -553,6 +566,7 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('arma', $data ?? [], null);
         $this->setIfExists('comb', $data ?? [], null);
         $this->setIfExists('n_recopi', $data ?? [], null);
+        $this->setIfExists('ident_prod', $data ?? [], null);
     }
 
     /**
@@ -1241,6 +1255,40 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets n_dpi
+     *
+     * @return string|null
+     */
+    public function getNDpi()
+    {
+        return $this->container['n_dpi'];
+    }
+
+    /**
+     * Sets n_dpi
+     *
+     * @param string|null $n_dpi Número do DPI - Demonstrativo de Produto Internado.    Formato `AAAANNNNNNNNNND`: ano de criação do demonstrativo, número sequencial e dígito verificador (módulo 11, como o da chave de acesso).    Somente NF-e (modelo 55); na NFC-e a SEFAZ rejeita. Exige o grupo do Imposto de Importação (`imposto.II`) no item.
+     *
+     * @return self
+     */
+    public function setNDpi($n_dpi)
+    {
+        if (is_null($n_dpi)) {
+            array_push($this->openAPINullablesSetToNull, 'n_dpi');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('n_dpi', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['n_dpi'] = $n_dpi;
+
+        return $this;
+    }
+
+    /**
      * Gets cfop
      *
      * @return string
@@ -1907,7 +1955,7 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ind_bem_movel_usado
      *
-     * @param int|null $ind_bem_movel_usado Indicador de fornecimento de bem móvel usado: 1-Bem Móvel Usado.
+     * @param int|null $ind_bem_movel_usado Indicador de fornecimento de bem móvel usado:  * 1 - Aquisição ou revenda de Bem Móvel Usado: somente para aquisição ou fornecimento de bem móvel usado adquirido de pessoa física que não seja contribuinte ou que seja inscrita como MEI, nos termos do art. 171 da LC 214/25  * 2 - Venda de Bens de Capital Usados: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 406 da LC 214/25  * 3 - Revenda de Bens de Capital: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 407 da LC 214/25    A partir do PL_010i o valor 1 passou a cobrir aquisição **ou revenda** de bem móvel usado. Não permitido na NFC-e (modelo 65). Com 2 ou 3, informar o grupo `gRedBC` no `gIBSCBS` do item.
      *
      * @return self
      */
@@ -2372,6 +2420,33 @@ class NfeSefazProd implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['n_recopi'] = $n_recopi;
+
+        return $this;
+    }
+
+    /**
+     * Gets ident_prod
+     *
+     * @return \ACBrAPI\Model\NfeSefazIdentProd|null
+     */
+    public function getIdentProd()
+    {
+        return $this->container['ident_prod'];
+    }
+
+    /**
+     * Sets ident_prod
+     *
+     * @param \ACBrAPI\Model\NfeSefazIdentProd|null $ident_prod ident_prod
+     *
+     * @return self
+     */
+    public function setIdentProd($ident_prod)
+    {
+        if (is_null($ident_prod)) {
+            throw new \InvalidArgumentException('non-nullable ident_prod cannot be null');
+        }
+        $this->container['ident_prod'] = $ident_prod;
 
         return $this;
     }

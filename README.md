@@ -975,6 +975,7 @@ Classe | Método | Endpoint | Descrição
 - [NfeSefazDest](docs/Model/NfeSefazDest.md)
 - [NfeSefazDet](docs/Model/NfeSefazDet.md)
 - [NfeSefazDetExport](docs/Model/NfeSefazDetExport.md)
+- [NfeSefazDetGPagAntecipado](docs/Model/NfeSefazDetGPagAntecipado.md)
 - [NfeSefazDetPag](docs/Model/NfeSefazDetPag.md)
 - [NfeSefazDevTrib](docs/Model/NfeSefazDevTrib.md)
 - [NfeSefazDif](docs/Model/NfeSefazDif.md)
@@ -983,7 +984,7 @@ Classe | Método | Endpoint | Descrição
 - [NfeSefazEncerrante](docs/Model/NfeSefazEncerrante.md)
 - [NfeSefazEnderEmi](docs/Model/NfeSefazEnderEmi.md)
 - [NfeSefazEndereco](docs/Model/NfeSefazEndereco.md)
-- [NfeSefazEstornoCred](docs/Model/NfeSefazEstornoCred.md)
+- [NfeSefazEstornoCredNFe](docs/Model/NfeSefazEstornoCredNFe.md)
 - [NfeSefazExportInd](docs/Model/NfeSefazExportInd.md)
 - [NfeSefazExporta](docs/Model/NfeSefazExporta.md)
 - [NfeSefazFat](docs/Model/NfeSefazFat.md)
@@ -1000,6 +1001,7 @@ Classe | Método | Endpoint | Descrição
 - [NfeSefazGCBSMonoAdValoremGMonoReten](docs/Model/NfeSefazGCBSMonoAdValoremGMonoReten.md)
 - [NfeSefazGCBSMonoAdValoremGpBioDiferenca](docs/Model/NfeSefazGCBSMonoAdValoremGpBioDiferenca.md)
 - [NfeSefazGCBSSN](docs/Model/NfeSefazGCBSSN.md)
+- [NfeSefazGContranotaPR](docs/Model/NfeSefazGContranotaPR.md)
 - [NfeSefazGCred](docs/Model/NfeSefazGCred.md)
 - [NfeSefazGEstornoCred](docs/Model/NfeSefazGEstornoCred.md)
 - [NfeSefazGIBS](docs/Model/NfeSefazGIBS.md)
@@ -1020,6 +1022,8 @@ Classe | Método | Endpoint | Descrição
 - [NfeSefazGMonoReten](docs/Model/NfeSefazGMonoReten.md)
 - [NfeSefazGPagAntecipado](docs/Model/NfeSefazGPagAntecipado.md)
 - [NfeSefazGPgto](docs/Model/NfeSefazGPgto.md)
+- [NfeSefazGRedBC](docs/Model/NfeSefazGRedBC.md)
+- [NfeSefazGRefNFe](docs/Model/NfeSefazGRefNFe.md)
 - [NfeSefazGTribSN](docs/Model/NfeSefazGTribSN.md)
 - [NfeSefazGpBioDiferenca](docs/Model/NfeSefazGpBioDiferenca.md)
 - [NfeSefazGuiaTransito](docs/Model/NfeSefazGuiaTransito.md)
@@ -1058,6 +1062,8 @@ Classe | Método | Endpoint | Descrição
 - [NfeSefazISSQNtot](docs/Model/NfeSefazISSQNtot.md)
 - [NfeSefazISTot](docs/Model/NfeSefazISTot.md)
 - [NfeSefazIde](docs/Model/NfeSefazIde.md)
+- [NfeSefazIdentProd](docs/Model/NfeSefazIdentProd.md)
+- [NfeSefazIdentificacaoAdicional](docs/Model/NfeSefazIdentificacaoAdicional.md)
 - [NfeSefazImposto](docs/Model/NfeSefazImposto.md)
 - [NfeSefazImpostoDevol](docs/Model/NfeSefazImpostoDevol.md)
 - [NfeSefazImpostoDevolIPI](docs/Model/NfeSefazImpostoDevolIPI.md)
@@ -1197,6 +1203,6 @@ Classe | Método | Endpoint | Descrição
 
 ## Sobre este package
 
-- Versão da API: `3.1.21`
-    - Versão do package: `3.1.21`
+- Versão da API: `3.1.22`
+    - Versão do package: `3.1.22`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`
