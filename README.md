@@ -139,6 +139,7 @@ Classe | Método | Endpoint | Descrição
 *CteApi* | [**consultarStatusSefazCte**](docs/Api/CteApi.md#consultarstatussefazcte) | **GET** /cte/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
 *CteApi* | [**criarCartaCorrecaoCte**](docs/Api/CteApi.md#criarcartacorrecaocte) | **POST** /cte/{id}/carta-correcao | Solicitar correção do CT-e
 *CteApi* | [**criarEventoCte**](docs/Api/CteApi.md#criareventocte) | **POST** /cte/{id}/eventos | Registrar evento do CT-e
+*CteApi* | [**criarEventoTomadorCte**](docs/Api/CteApi.md#criareventotomadorcte) | **POST** /cte/eventos | Registrar evento do tomador do CT-e
 *CteApi* | [**emitirCte**](docs/Api/CteApi.md#emitircte) | **POST** /cte | Emitir CT-e
 *CteApi* | [**emitirCteSimp**](docs/Api/CteApi.md#emitirctesimp) | **POST** /cte/simp | Emitir CT-e Simplificado
 *CteApi* | [**listarCte**](docs/Api/CteApi.md#listarcte) | **GET** /cte | Listar CT-e
@@ -161,6 +162,7 @@ Classe | Método | Endpoint | Descrição
 *CteOsApi* | [**consultarStatusSefazCteOs**](docs/Api/CteOsApi.md#consultarstatussefazcteos) | **GET** /cteos/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
 *CteOsApi* | [**criarCartaCorrecaoCteOs**](docs/Api/CteOsApi.md#criarcartacorrecaocteos) | **POST** /cteos/{id}/carta-correcao | Solicitar correção do CT-e OS
 *CteOsApi* | [**criarEventoCteOs**](docs/Api/CteOsApi.md#criareventocteos) | **POST** /cteos/{id}/eventos | Registrar evento do CT-e OS
+*CteOsApi* | [**criarEventoTomadorCteOs**](docs/Api/CteOsApi.md#criareventotomadorcteos) | **POST** /cteos/eventos | Registrar evento do tomador do CT-e OS
 *CteOsApi* | [**emitirCteOs**](docs/Api/CteOsApi.md#emitircteos) | **POST** /cteos | Emitir CT-e OS
 *CteOsApi* | [**listarCteOs**](docs/Api/CteOsApi.md#listarcteos) | **GET** /cteos | Listar CT-e OS
 *CteOsApi* | [**sincronizarCteOs**](docs/Api/CteOsApi.md#sincronizarcteos) | **POST** /cteos/{id}/sincronizar | Sincroniza dados no CT-e OS a partir da SEFAZ
@@ -382,18 +384,24 @@ Classe | Método | Endpoint | Descrição
 - [CteEventoCancelamento](docs/Model/CteEventoCancelamento.md)
 - [CteEventoComprovanteEntrega](docs/Model/CteEventoComprovanteEntrega.md)
 - [CteEventoInsucessoEntrega](docs/Model/CteEventoInsucessoEntrega.md)
+- [CteEventoPrestacaoDesacordo](docs/Model/CteEventoPrestacaoDesacordo.md)
 - [CteEventoRegistroMultimodal](docs/Model/CteEventoRegistroMultimodal.md)
+- [CteEventoVinculacaoPagamento](docs/Model/CteEventoVinculacaoPagamento.md)
 - [CteInfCorrecao](docs/Model/CteInfCorrecao.md)
 - [CteOsCartaCorrecao](docs/Model/CteOsCartaCorrecao.md)
+- [CteOsEventoCancelamento](docs/Model/CteOsEventoCancelamento.md)
 - [CteOsEventoGtv](docs/Model/CteOsEventoGtv.md)
 - [CteOsEventoGtvDocumento](docs/Model/CteOsEventoGtvDocumento.md)
 - [CteOsEventoGtvEspecie](docs/Model/CteOsEventoGtvEspecie.md)
 - [CteOsEventoGtvParticipante](docs/Model/CteOsEventoGtvParticipante.md)
+- [CteOsEventoPrestacaoDesacordo](docs/Model/CteOsEventoPrestacaoDesacordo.md)
+- [CteOsEventoVinculacaoPagamento](docs/Model/CteOsEventoVinculacaoPagamento.md)
 - [CteOsInfCorrecao](docs/Model/CteOsInfCorrecao.md)
 - [CteOsPedidoCancelamento](docs/Model/CteOsPedidoCancelamento.md)
 - [CteOsPedidoCartaCorrecao](docs/Model/CteOsPedidoCartaCorrecao.md)
 - [CteOsPedidoEmissao](docs/Model/CteOsPedidoEmissao.md)
 - [CteOsPedidoEvento](docs/Model/CteOsPedidoEvento.md)
+- [CteOsPedidoEventoTomador](docs/Model/CteOsPedidoEventoTomador.md)
 - [CteOsSefazALCZFMCBSOS](docs/Model/CteOsSefazALCZFMCBSOS.md)
 - [CteOsSefazAutXMLOS](docs/Model/CteOsSefazAutXMLOS.md)
 - [CteOsSefazCIBSOS](docs/Model/CteOsSefazCIBSOS.md)
@@ -461,6 +469,7 @@ Classe | Método | Endpoint | Descrição
 - [CtePedidoCartaCorrecao](docs/Model/CtePedidoCartaCorrecao.md)
 - [CtePedidoEmissao](docs/Model/CtePedidoEmissao.md)
 - [CtePedidoEvento](docs/Model/CtePedidoEvento.md)
+- [CtePedidoEventoTomador](docs/Model/CtePedidoEventoTomador.md)
 - [CteSefazALCZFMCBS](docs/Model/CteSefazALCZFMCBS.md)
 - [CteSefazAereo](docs/Model/CteSefazAereo.md)
 - [CteSefazAquav](docs/Model/CteSefazAquav.md)
@@ -1203,6 +1212,6 @@ Classe | Método | Endpoint | Descrição
 
 ## Sobre este package
 
-- Versão da API: `3.1.22`
-    - Versão do package: `3.1.22`
+- Versão da API: `3.1.23`
+    - Versão do package: `3.1.23`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

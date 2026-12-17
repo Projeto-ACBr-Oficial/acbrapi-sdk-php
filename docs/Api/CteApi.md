@@ -22,6 +22,7 @@ Todas as URIs relativas a https://prod.acbr.api.br, exceto se a operação defin
 | [**consultarStatusSefazCte()**](CteApi.md#consultarStatusSefazCte) | **GET** /cte/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora |
 | [**criarCartaCorrecaoCte()**](CteApi.md#criarCartaCorrecaoCte) | **POST** /cte/{id}/carta-correcao | Solicitar correção do CT-e |
 | [**criarEventoCte()**](CteApi.md#criarEventoCte) | **POST** /cte/{id}/eventos | Registrar evento do CT-e |
+| [**criarEventoTomadorCte()**](CteApi.md#criarEventoTomadorCte) | **POST** /cte/eventos | Registrar evento do tomador do CT-e |
 | [**emitirCte()**](CteApi.md#emitirCte) | **POST** /cte | Emitir CT-e |
 | [**emitirCteSimp()**](CteApi.md#emitirCteSimp) | **POST** /cte/simp | Emitir CT-e Simplificado |
 | [**listarCte()**](CteApi.md#listarCte) | **GET** /cte | Listar CT-e |
@@ -1094,6 +1095,66 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| ID único do CT-e gerado pela API. | |
 | **body** | [**\ACBrAPI\Model\CtePedidoEvento**](../Model/CtePedidoEvento.md)| Contém o código e os dados do evento. | |
+
+### Tipo do retorno
+
+[**\ACBrAPI\Model\DfeEvento**](../Model/DfeEvento.md)
+
+### Autorização
+
+[oauth2](../../README.md#oauth2)
+
+### Headers HTTP da requisição
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Voltar ao topo]](#) [[Back to API list]](../../README.md#endpoints)
+[[Voltar à lista de DTOs]](../../README.md#models)
+[[Voltar ao README]](../../README.md)
+
+## `criarEventoTomadorCte()`
+
+```php
+criarEventoTomadorCte($body): \ACBrAPI\Model\DfeEvento
+```
+
+Registrar evento do tomador do CT-e
+
+Registra na SEFAZ um evento do tomador do serviço em um CT-e emitido por terceiro, identificado pela chave de acesso (`chave_acesso`).    O autor do evento é a empresa informada em `cpf_cnpj`, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |--------|--------|-------|  | `610110` | Prestação do Serviço em Desacordo | `prestacao_desacordo` |  | `610111` | Cancelamento da Prestação do Serviço em Desacordo | `cancelamento_evento` |    O cancelamento (`610111`) referencia o evento original pelo ID gerado pela API (`cancelamento_evento.evento_id`).    Após o registro, o evento pode ser consultado em `GET /cte/eventos/{id}`, e o XML e o PDF baixados em `GET /cte/eventos/{id}/xml` e `GET /cte/eventos/{id}/pdf`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configurar access token OAuth2 para autorização: oauth2
+$config = ACBrAPI\Configuration::getDefaultConfiguration()->setAccessToken('SEU_ACCESS_TOKEN');
+
+
+$apiInstance = new ACBrAPI\Api\CteApi(
+    // Se quiser usar um client http customizado, passe um client que implemente `GuzzleHttp\ClientInterface`.
+    // Isso é opcional, `GuzzleHttp\Client` será usado por padrão.
+    new GuzzleHttp\Client(),
+    $config
+);
+$body = new \ACBrAPI\Model\CtePedidoEventoTomador(); // \ACBrAPI\Model\CtePedidoEventoTomador | Contém o tomador, a chave de acesso, o código e os dados do evento.
+
+try {
+    $result = $apiInstance->criarEventoTomadorCte($body);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CteApi->criarEventoTomadorCte: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição  | Notas |
+| ------------- | ------------- | ------------- | ------------- |
+| **body** | [**\ACBrAPI\Model\CtePedidoEventoTomador**](../Model/CtePedidoEventoTomador.md)| Contém o tomador, a chave de acesso, o código e os dados do evento. | |
 
 ### Tipo do retorno
 

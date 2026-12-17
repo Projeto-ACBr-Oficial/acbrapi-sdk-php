@@ -58,7 +58,10 @@ class CteOsPedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPITypes = [
         'tipo_evento' => 'string',
-        'gtv' => '\ACBrAPI\Model\CteOsEventoGtv'
+        'gtv' => '\ACBrAPI\Model\CteOsEventoGtv',
+        'cancelamento_evento' => '\ACBrAPI\Model\CteOsEventoCancelamento',
+        'vinculacao_pagamento' => '\ACBrAPI\Model\CteOsEventoVinculacaoPagamento',
+        'prestacao_desacordo' => '\ACBrAPI\Model\CteOsEventoPrestacaoDesacordo'
     ];
 
     /**
@@ -70,7 +73,10 @@ class CteOsPedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPIFormats = [
         'tipo_evento' => null,
-        'gtv' => null
+        'gtv' => null,
+        'cancelamento_evento' => null,
+        'vinculacao_pagamento' => null,
+        'prestacao_desacordo' => null
     ];
 
     /**
@@ -80,7 +86,10 @@ class CteOsPedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static array $openAPINullables = [
         'tipo_evento' => false,
-		'gtv' => false
+		'gtv' => false,
+		'cancelamento_evento' => false,
+		'vinculacao_pagamento' => false,
+		'prestacao_desacordo' => false
     ];
 
     /**
@@ -170,7 +179,10 @@ class CteOsPedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'tipo_evento' => 'tipo_evento',
-        'gtv' => 'gtv'
+        'gtv' => 'gtv',
+        'cancelamento_evento' => 'cancelamento_evento',
+        'vinculacao_pagamento' => 'vinculacao_pagamento',
+        'prestacao_desacordo' => 'prestacao_desacordo'
     ];
 
     /**
@@ -180,7 +192,10 @@ class CteOsPedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'tipo_evento' => 'setTipoEvento',
-        'gtv' => 'setGtv'
+        'gtv' => 'setGtv',
+        'cancelamento_evento' => 'setCancelamentoEvento',
+        'vinculacao_pagamento' => 'setVinculacaoPagamento',
+        'prestacao_desacordo' => 'setPrestacaoDesacordo'
     ];
 
     /**
@@ -190,7 +205,10 @@ class CteOsPedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'tipo_evento' => 'getTipoEvento',
-        'gtv' => 'getGtv'
+        'gtv' => 'getGtv',
+        'cancelamento_evento' => 'getCancelamentoEvento',
+        'vinculacao_pagamento' => 'getVinculacaoPagamento',
+        'prestacao_desacordo' => 'getPrestacaoDesacordo'
     ];
 
     /**
@@ -252,6 +270,9 @@ class CteOsPedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         $this->setIfExists('tipo_evento', $data ?? [], null);
         $this->setIfExists('gtv', $data ?? [], null);
+        $this->setIfExists('cancelamento_evento', $data ?? [], null);
+        $this->setIfExists('vinculacao_pagamento', $data ?? [], null);
+        $this->setIfExists('prestacao_desacordo', $data ?? [], null);
     }
 
     /**
@@ -312,7 +333,7 @@ class CteOsPedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets tipo_evento
      *
-     * @param string $tipo_evento Código do evento (tag `tpEvento`):  * `110170` - Informações da GTV (grupo `gtv`)
+     * @param string $tipo_evento Código do evento (tag `tpEvento`):  * `110170` - Informações da GTV (grupo `gtv`)  * `110300` - Vinculação de Pagamento (grupo `vinculacao_pagamento`)  * `110301` - Cancelamento da Vinculação de Pagamento (grupo `cancelamento_evento`)
      *
      * @return self
      */
@@ -349,6 +370,87 @@ class CteOsPedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable gtv cannot be null');
         }
         $this->container['gtv'] = $gtv;
+
+        return $this;
+    }
+
+    /**
+     * Gets cancelamento_evento
+     *
+     * @return \ACBrAPI\Model\CteOsEventoCancelamento|null
+     */
+    public function getCancelamentoEvento()
+    {
+        return $this->container['cancelamento_evento'];
+    }
+
+    /**
+     * Sets cancelamento_evento
+     *
+     * @param \ACBrAPI\Model\CteOsEventoCancelamento|null $cancelamento_evento cancelamento_evento
+     *
+     * @return self
+     */
+    public function setCancelamentoEvento($cancelamento_evento)
+    {
+        if (is_null($cancelamento_evento)) {
+            throw new \InvalidArgumentException('non-nullable cancelamento_evento cannot be null');
+        }
+        $this->container['cancelamento_evento'] = $cancelamento_evento;
+
+        return $this;
+    }
+
+    /**
+     * Gets vinculacao_pagamento
+     *
+     * @return \ACBrAPI\Model\CteOsEventoVinculacaoPagamento|null
+     */
+    public function getVinculacaoPagamento()
+    {
+        return $this->container['vinculacao_pagamento'];
+    }
+
+    /**
+     * Sets vinculacao_pagamento
+     *
+     * @param \ACBrAPI\Model\CteOsEventoVinculacaoPagamento|null $vinculacao_pagamento vinculacao_pagamento
+     *
+     * @return self
+     */
+    public function setVinculacaoPagamento($vinculacao_pagamento)
+    {
+        if (is_null($vinculacao_pagamento)) {
+            throw new \InvalidArgumentException('non-nullable vinculacao_pagamento cannot be null');
+        }
+        $this->container['vinculacao_pagamento'] = $vinculacao_pagamento;
+
+        return $this;
+    }
+
+    /**
+     * Gets prestacao_desacordo
+     *
+     * @return \ACBrAPI\Model\CteOsEventoPrestacaoDesacordo|null
+     */
+    public function getPrestacaoDesacordo()
+    {
+        return $this->container['prestacao_desacordo'];
+    }
+
+    /**
+     * Sets prestacao_desacordo
+     *
+     * @param \ACBrAPI\Model\CteOsEventoPrestacaoDesacordo|null $prestacao_desacordo prestacao_desacordo
+     *
+     * @return self
+     */
+    public function setPrestacaoDesacordo($prestacao_desacordo)
+    {
+        if (is_null($prestacao_desacordo)) {
+            throw new \InvalidArgumentException('non-nullable prestacao_desacordo cannot be null');
+        }
+        $this->container['prestacao_desacordo'] = $prestacao_desacordo;
 
         return $this;
     }

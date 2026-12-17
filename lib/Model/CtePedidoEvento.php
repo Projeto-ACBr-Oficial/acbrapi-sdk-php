@@ -61,7 +61,9 @@ class CtePedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancelamento_evento' => '\ACBrAPI\Model\CteEventoCancelamento',
         'insucesso_entrega' => '\ACBrAPI\Model\CteEventoInsucessoEntrega',
         'comprovante_entrega' => '\ACBrAPI\Model\CteEventoComprovanteEntrega',
-        'registro_multimodal' => '\ACBrAPI\Model\CteEventoRegistroMultimodal'
+        'registro_multimodal' => '\ACBrAPI\Model\CteEventoRegistroMultimodal',
+        'vinculacao_pagamento' => '\ACBrAPI\Model\CteEventoVinculacaoPagamento',
+        'prestacao_desacordo' => '\ACBrAPI\Model\CteEventoPrestacaoDesacordo'
     ];
 
     /**
@@ -76,7 +78,9 @@ class CtePedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancelamento_evento' => null,
         'insucesso_entrega' => null,
         'comprovante_entrega' => null,
-        'registro_multimodal' => null
+        'registro_multimodal' => null,
+        'vinculacao_pagamento' => null,
+        'prestacao_desacordo' => null
     ];
 
     /**
@@ -89,7 +93,9 @@ class CtePedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializable
 		'cancelamento_evento' => false,
 		'insucesso_entrega' => false,
 		'comprovante_entrega' => false,
-		'registro_multimodal' => false
+		'registro_multimodal' => false,
+		'vinculacao_pagamento' => false,
+		'prestacao_desacordo' => false
     ];
 
     /**
@@ -182,7 +188,9 @@ class CtePedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancelamento_evento' => 'cancelamento_evento',
         'insucesso_entrega' => 'insucesso_entrega',
         'comprovante_entrega' => 'comprovante_entrega',
-        'registro_multimodal' => 'registro_multimodal'
+        'registro_multimodal' => 'registro_multimodal',
+        'vinculacao_pagamento' => 'vinculacao_pagamento',
+        'prestacao_desacordo' => 'prestacao_desacordo'
     ];
 
     /**
@@ -195,7 +203,9 @@ class CtePedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancelamento_evento' => 'setCancelamentoEvento',
         'insucesso_entrega' => 'setInsucessoEntrega',
         'comprovante_entrega' => 'setComprovanteEntrega',
-        'registro_multimodal' => 'setRegistroMultimodal'
+        'registro_multimodal' => 'setRegistroMultimodal',
+        'vinculacao_pagamento' => 'setVinculacaoPagamento',
+        'prestacao_desacordo' => 'setPrestacaoDesacordo'
     ];
 
     /**
@@ -208,7 +218,9 @@ class CtePedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializable
         'cancelamento_evento' => 'getCancelamentoEvento',
         'insucesso_entrega' => 'getInsucessoEntrega',
         'comprovante_entrega' => 'getComprovanteEntrega',
-        'registro_multimodal' => 'getRegistroMultimodal'
+        'registro_multimodal' => 'getRegistroMultimodal',
+        'vinculacao_pagamento' => 'getVinculacaoPagamento',
+        'prestacao_desacordo' => 'getPrestacaoDesacordo'
     ];
 
     /**
@@ -273,6 +285,8 @@ class CtePedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('insucesso_entrega', $data ?? [], null);
         $this->setIfExists('comprovante_entrega', $data ?? [], null);
         $this->setIfExists('registro_multimodal', $data ?? [], null);
+        $this->setIfExists('vinculacao_pagamento', $data ?? [], null);
+        $this->setIfExists('prestacao_desacordo', $data ?? [], null);
     }
 
     /**
@@ -333,7 +347,7 @@ class CtePedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets tipo_evento
      *
-     * @param string $tipo_evento Código do evento (tag `tpEvento`):  * `110160` - Registro Multimodal (grupo `registro_multimodal`)  * `110180` - Comprovante de Entrega do CT-e (grupo `comprovante_entrega`)  * `110181` - Cancelamento do Comprovante de Entrega do CT-e (grupo `cancelamento_evento`)  * `110190` - Insucesso na Entrega do CT-e (grupo `insucesso_entrega`)  * `110191` - Cancelamento do Insucesso de Entrega do CT-e (grupo `cancelamento_evento`)
+     * @param string $tipo_evento Código do evento (tag `tpEvento`):  * `110160` - Registro Multimodal (grupo `registro_multimodal`)  * `110180` - Comprovante de Entrega do CT-e (grupo `comprovante_entrega`)  * `110181` - Cancelamento do Comprovante de Entrega do CT-e (grupo `cancelamento_evento`)  * `110190` - Insucesso na Entrega do CT-e (grupo `insucesso_entrega`)  * `110191` - Cancelamento do Insucesso de Entrega do CT-e (grupo `cancelamento_evento`)  * `110300` - Vinculação de Pagamento (grupo `vinculacao_pagamento`)  * `110301` - Cancelamento da Vinculação de Pagamento (grupo `cancelamento_evento`)
      *
      * @return self
      */
@@ -451,6 +465,60 @@ class CtePedidoEvento implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable registro_multimodal cannot be null');
         }
         $this->container['registro_multimodal'] = $registro_multimodal;
+
+        return $this;
+    }
+
+    /**
+     * Gets vinculacao_pagamento
+     *
+     * @return \ACBrAPI\Model\CteEventoVinculacaoPagamento|null
+     */
+    public function getVinculacaoPagamento()
+    {
+        return $this->container['vinculacao_pagamento'];
+    }
+
+    /**
+     * Sets vinculacao_pagamento
+     *
+     * @param \ACBrAPI\Model\CteEventoVinculacaoPagamento|null $vinculacao_pagamento vinculacao_pagamento
+     *
+     * @return self
+     */
+    public function setVinculacaoPagamento($vinculacao_pagamento)
+    {
+        if (is_null($vinculacao_pagamento)) {
+            throw new \InvalidArgumentException('non-nullable vinculacao_pagamento cannot be null');
+        }
+        $this->container['vinculacao_pagamento'] = $vinculacao_pagamento;
+
+        return $this;
+    }
+
+    /**
+     * Gets prestacao_desacordo
+     *
+     * @return \ACBrAPI\Model\CteEventoPrestacaoDesacordo|null
+     */
+    public function getPrestacaoDesacordo()
+    {
+        return $this->container['prestacao_desacordo'];
+    }
+
+    /**
+     * Sets prestacao_desacordo
+     *
+     * @param \ACBrAPI\Model\CteEventoPrestacaoDesacordo|null $prestacao_desacordo prestacao_desacordo
+     *
+     * @return self
+     */
+    public function setPrestacaoDesacordo($prestacao_desacordo)
+    {
+        if (is_null($prestacao_desacordo)) {
+            throw new \InvalidArgumentException('non-nullable prestacao_desacordo cannot be null');
+        }
+        $this->container['prestacao_desacordo'] = $prestacao_desacordo;
 
         return $this;
     }

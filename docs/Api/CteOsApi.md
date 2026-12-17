@@ -22,6 +22,7 @@ Todas as URIs relativas a https://prod.acbr.api.br, exceto se a operação defin
 | [**consultarStatusSefazCteOs()**](CteOsApi.md#consultarStatusSefazCteOs) | **GET** /cteos/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora |
 | [**criarCartaCorrecaoCteOs()**](CteOsApi.md#criarCartaCorrecaoCteOs) | **POST** /cteos/{id}/carta-correcao | Solicitar correção do CT-e OS |
 | [**criarEventoCteOs()**](CteOsApi.md#criarEventoCteOs) | **POST** /cteos/{id}/eventos | Registrar evento do CT-e OS |
+| [**criarEventoTomadorCteOs()**](CteOsApi.md#criarEventoTomadorCteOs) | **POST** /cteos/eventos | Registrar evento do tomador do CT-e OS |
 | [**emitirCteOs()**](CteOsApi.md#emitirCteOs) | **POST** /cteos | Emitir CT-e OS |
 | [**listarCteOs()**](CteOsApi.md#listarCteOs) | **GET** /cteos | Listar CT-e OS |
 | [**sincronizarCteOs()**](CteOsApi.md#sincronizarCteOs) | **POST** /cteos/{id}/sincronizar | Sincroniza dados no CT-e OS a partir da SEFAZ |
@@ -1093,6 +1094,66 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| ID único do CT-e OS gerado pela API. | |
 | **body** | [**\ACBrAPI\Model\CteOsPedidoEvento**](../Model/CteOsPedidoEvento.md)| Contém o código e os dados do evento. | |
+
+### Tipo do retorno
+
+[**\ACBrAPI\Model\DfeEvento**](../Model/DfeEvento.md)
+
+### Autorização
+
+[oauth2](../../README.md#oauth2)
+
+### Headers HTTP da requisição
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Voltar ao topo]](#) [[Back to API list]](../../README.md#endpoints)
+[[Voltar à lista de DTOs]](../../README.md#models)
+[[Voltar ao README]](../../README.md)
+
+## `criarEventoTomadorCteOs()`
+
+```php
+criarEventoTomadorCteOs($body): \ACBrAPI\Model\DfeEvento
+```
+
+Registrar evento do tomador do CT-e OS
+
+Registra na SEFAZ um evento do tomador do serviço em um CT-e OS emitido por terceiro, identificado pela chave de acesso (`chave_acesso`).    O autor do evento é a empresa informada em `cpf_cnpj`, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e OS da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |--------|--------|-------|  | `610110` | Prestação do Serviço em Desacordo | `prestacao_desacordo` |  | `610111` | Cancelamento da Prestação do Serviço em Desacordo | `cancelamento_evento` |    O cancelamento (`610111`) referencia o evento original pelo ID gerado pela API (`cancelamento_evento.evento_id`).    Após o registro, o evento pode ser consultado em `GET /cteos/eventos/{id}`, e o XML e o PDF baixados em `GET /cteos/eventos/{id}/xml` e `GET /cteos/eventos/{id}/pdf`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configurar access token OAuth2 para autorização: oauth2
+$config = ACBrAPI\Configuration::getDefaultConfiguration()->setAccessToken('SEU_ACCESS_TOKEN');
+
+
+$apiInstance = new ACBrAPI\Api\CteOsApi(
+    // Se quiser usar um client http customizado, passe um client que implemente `GuzzleHttp\ClientInterface`.
+    // Isso é opcional, `GuzzleHttp\Client` será usado por padrão.
+    new GuzzleHttp\Client(),
+    $config
+);
+$body = new \ACBrAPI\Model\CteOsPedidoEventoTomador(); // \ACBrAPI\Model\CteOsPedidoEventoTomador | Contém o tomador, a chave de acesso, o código e os dados do evento.
+
+try {
+    $result = $apiInstance->criarEventoTomadorCteOs($body);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CteOsApi->criarEventoTomadorCteOs: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição  | Notas |
+| ------------- | ------------- | ------------- | ------------- |
+| **body** | [**\ACBrAPI\Model\CteOsPedidoEventoTomador**](../Model/CteOsPedidoEventoTomador.md)| Contém o tomador, a chave de acesso, o código e os dados do evento. | |
 
 ### Tipo do retorno
 
